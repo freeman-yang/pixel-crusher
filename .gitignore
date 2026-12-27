@@ -1,0 +1,5 @@
+.DS_Store
+node_modules/
+*.log
+pixel-crusher.zip
+itch-cover.png

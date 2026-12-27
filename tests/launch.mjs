@@ -8,7 +8,7 @@ import { newSave, persist, load, exportCode, importCode, settle, ascend } from '
 
 const url = 'https://freeman-yang.github.io/pixel-crusher/'
 assert.equal(CONFIG.liveUrl,url)
-assert.equal(CONFIG.goatCounterCode,'')
+assert.equal(CONFIG.goatCounterCode,'pixelcrusher')
 assert.equal(CONFIG.gaMeasurementId,'')
 const html = readFileSync('index.html','utf8')
 assert(html.includes('data:image/svg+xml,'))
@@ -83,12 +83,14 @@ globalThis.document = {
   createElement:tag=>({tag,setAttribute(k,v){this[k]=v}}),
   head:{append:s=>scripts.push(s)}
 }
-initTelemetry(profile)
-track('run_start',{stage:5})
-assert.equal(scripts.length,0)
-assert(!window.dataLayer)
 const config = {...CONFIG}
 try {
+  CONFIG.goatCounterCode=''
+  CONFIG.gaMeasurementId=''
+  initTelemetry(profile)
+  track('run_start',{stage:5})
+  assert.equal(scripts.length,0)
+  assert(!window.dataLayer)
   CONFIG.goatCounterCode='crusher-test'
   CONFIG.gaMeasurementId='G-TEST1234'
   window.navigator.onLine=false
